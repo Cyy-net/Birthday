@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Reeca — My Favorite Work of Art 🎨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Special+Elite&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Optional: Put your own MP3 song file as "song.mp3" in the same folder -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="eve.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Music Control -->
+  <button type="button" id="musicToggle" class="music-btn hidden" aria-label="Toggle Music">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">Playing</span>
+  </button>
+
+  <!-- ==========================================
+       SCREEN 1: MUSEUM TICKET / ENVELOPE INTRO
+  =========================================== -->
+  <section id="landingScreen" class="screen active">
+    <div class="envelope-wrapper">
+      <p class="eyebrow">i just wanna be the first one to make u smile. </p>
+      <h1 class="hero-title">For <span>Birthday Girl</span></h1>
+      
+      <div 
+        class="envelope-card" 
+        id="openBtn" 
+        role="button" 
+        tabindex="0" 
+        aria-label="Open Birthday Exhibit"
+        onclick="if(window.triggerSurprise){window.triggerSurprise();}"
+      >
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">
+          <span>ENTER</span>
+        </div>
+        <div class="envelope-pocket">
+          <p class="tap-hint">itap lang nimo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SCREEN 2: "BULAGA!" SURPRISE POP-UP OVERLAY
+  =========================================== -->
+  <div id="bulagaModal" class="bulaga-overlay hidden" role="dialog" aria-modal="true">
+    <div class="bulaga-card">
+      <div class="bulaga-badge">🎉 SURPRISE HAPPY BIRTHDAY! 🎉</div>
+      
+     <!-- REPLACE "images/bulaga.mp4" WITH YOUR VIDEO FILENAME -->
+      <div class="bulaga-photo-box">
+        <video 
+          id="bulagaVideo"
+          src="vid1.mp4"
+          autoplay
+          loop
+          playsinline
+          controls
+        >
+          Your browser does not support video playback.
+        </video>
+      </div>
+
+      <h2 class="bulaga-title">Happy Birthday, Reeca!</h2>
+      <p class="bulaga-sub">Sorry love, ito pa lang kaya ko</p>
+      
+      <button 
+        type="button" 
+        id="continueBtn" 
+        class="primary-btn"
+        onclick="if(window.enterExhibition){window.enterExhibition();}"
+      >
+        Enter
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 3: MUSEUM SCRAPBOOK COLLAGE & LETTER
+  =========================================== -->
+  <main id="mainContent" class="museum-board hidden">
+
+    <!-- Top Gallery Header -->
+    <header class="gallery-header">
+      <span class="exhibit-tag">MAKE WITH LOVE</span>
+      <h1>You Are My Favorite <span>Work of Art</span></h1>
+    </header>
+
+    <!-- Museum Collage Grid -->
+    <section class="collage-canvas">
+
+      <!-- TOP ROW: Frameless Rectangular Picture + Typewriter Birthday Wish + Hand-Drawn Cake Doodle -->
+      <div class="collage-row top-row">
+        <div class="frame-unit">
+          <svg class="doodle doodle-star-cutout" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="50,5 63,36 96,38 71,60 79,93 50,75 21,93 29,60 4,38 37,36" fill="#e8dfd5" stroke="#222" stroke-width="2"/>
+            <path d="M25,40 L75,45 M20,55 L80,60 M35,70 L65,73" stroke="#222" stroke-width="3"/>
+          </svg>
+
+          <!-- Frameless Picture 1 -->
+          <div class="gold-frame rect-frame">
+            <img 
+              src="img1.png" 
+              onerror="this.src='img1.png'"
+              alt="Masterpiece 1"
+            />
+          </div>
+          <span class="museum-placard">My Muse</span>
+        </div>
+
+        <div class="top-right-notes">
+          <p class="typewriter-note">
+           HAVE THE BEST BIRTHDAY EVER, REECA. CHEERS TO ANOTHER AMAZING YEAR OF YOU!
+          </p>
+
+          <div class="cake-doodle-wrap">
+            <svg class="doodle-arrow" viewBox="0 0 80 60" aria-hidden="true">
+              <path d="M10,50 Q45,50 60,12" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48,16 L61,10 L66,24" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <svg class="doodle-cake" viewBox="0 0 140 130" aria-hidden="true">
+              <line x1="42" y1="22" x2="36" y2="52" stroke="#f4efe6" stroke-width="2.5"/>
+              <line x1="56" y1="18" x2="52" y2="48" stroke="#f4efe6" stroke-width="2.5"/>
+              <line x1="70" y1="16" x2="70" y2="46" stroke="#f4efe6" stroke-width="2.5"/>
+              <line x1="84" y1="18" x2="88" y2="48" stroke="#f4efe6" stroke-width="2.5"/>
+              <line x1="98" y1="22" x2="104" y2="52" stroke="#f4efe6" stroke-width="2.5"/>
+              <rect x="28" y="52" width="84" height="36" rx="4" fill="none" stroke="#f4efe6" stroke-width="2.5" transform="rotate(-14 70 70)"/>
+              <path d="M32,68 Q45,76 58,64 T84,58 T108,52" fill="none" stroke="#f4efe6" stroke-width="2"/>
+              <ellipse cx="72" cy="94" rx="54" ry="12" fill="none" stroke="#f4efe6" stroke-width="2.5" transform="rotate(-14 72 94)"/>
+              <path d="M66,105 L64,122 M82,102 L88,118 M54,123 L96,115" stroke="#f4efe6" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE CHALK DOODLES ROW -->
+      <div class="chalk-divider-row">
+        <div class="chalk-left">
+          <span class="chalk-text tilt-neg">OWNER OF<br>MY HEART</span>
+          <svg class="chalk-hearts" viewBox="0 0 70 60" aria-hidden="true">
+            <path d="M22,18 C14,8 2,16 12,30 L22,42 L32,30 C42,16 30,8 22,18 Z" fill="none" stroke="#f4efe6" stroke-width="2.2"/>
+            <path d="M48,34 C43,27 35,32 42,41 L48,49 L54,41 C61,32 53,27 48,34 Z" fill="none" stroke="#f4efe6" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="chalk-center">
+          <span class="chalk-circled">BIRTHDAY<br>GIRL</span>
+          <svg class="chalk-spark" viewBox="0 0 80 80" aria-hidden="true">
+            <polygon points="40,4 47,30 74,24 52,42 70,66 43,52 24,74 31,46 6,36 33,31" fill="#e8dfd5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW: Oval Picture + Portrait Picture with Red Velvet Bow -->
+      <div class="collage-row bottom-row">
+        
+        <div class="frame-unit oval-unit">
+          <div class="gold-frame oval-frame">
+            <img 
+              src="img2.png" 
+              onerror="this.src='img2.png'"
+              alt="Masterpiece 2"
+            />
+          </div>
+          <span class="museum-placard">The Girl of My Dreams</span>
+        </div>
+
+        <div class="center-fireworks">
+          <svg class="doodle-firework" viewBox="0 0 100 100" aria-hidden="true">
+            <g stroke="#f4efe6" stroke-width="1.8" stroke-linecap="round">
+              <line x1="50" y1="50" x2="50" y2="10"/>
+              <line x1="50" y1="50" x2="78" y2="20"/>
+              <line x1="50" y1="50" x2="90" y2="50"/>
+              <line x1="50" y1="50" x2="76" y2="80"/>
+              <line x1="50" y1="50" x2="50" y2="90"/>
+              <line x1="50" y1="50" x2="22" y2="78"/>
+              <line x1="50" y1="50" x2="10" y2="50"/>
+              <line x1="50" y1="50" x2="24" y2="20"/>
+            </g>
+          </svg>
+          <span class="chalk-underline">PRETTY YARN?</span>
+        </div>
+
+        <div class="frame-unit ribbon-unit">
+          <div class="gold-frame baroque-frame">
+            <img 
+              src="img3.png" 
+              onerror="this.src='img3.png'"
+              alt="Masterpiece 3"
+            />
+          </div>
+
+          <svg class="velvet-bow" viewBox="0 0 180 130" aria-hidden="true">
+            <polygon points="82,42 36,118 58,124 88,52" fill="#7a0918"/>
+            <polygon points="98,42 144,118 122,124 92,52" fill="#8f0d1e"/>
+            <path d="M84,35 C35,5 12,48 84,48 Z" fill="#a31024"/>
+            <path d="M96,35 C145,5 168,48 96,48 Z" fill="#910c1e"/>
+            <rect x="78" y="28" width="24" height="24" rx="6" fill="#6b0613"/>
+          </svg>
+
+          <span class="museum-placard">MY FAVORITE VIEW</span>
+        </div>
+
+      </div>
+
+      <!-- ==========================================
+           CURATOR'S LOVE LETTER
+      =========================================== -->
+      <article class="curator-letter">
+        <div class="letter-header">
+          <span class="catalog-no">FOR REECA</span>
+          <span class="stamp-date">HAPPY BIRTHDAY ❤️</span>
+        </div>
+
+        <h2 class="letter-greeting">My Dearest Reeca,</h2>
+
+        <div class="letter-text">
+          <p>
+            as u celebrate another year of ur life today, i just want u to know how grateful i am that our paths crossed. 
+            u don’t know how lucky i am to have u in my life. not just for the happy days, kasama na din yun mga malungkot nating araw, mga away natin, random conversations, and that feeling i get when im with u my love.
+
+           </p>
+           <p>
+            love, no matter what the future holds, no matter how much life changes, please remember that u will always have a home in me. i am always in ur corner, cheering u, and loving u maging sino ka man.
+           </p>
+        </div>
+
+        <div class="letter-signoff">
+          <p>Forever yours,</p>
+          <h3>Gly</h3>
+        </div>
+      </article>
+
+      <!-- ==========================================
+           INTERACTIVE 3-POSE STORY OF LOVE PHOTOBOOTH
+      =========================================== -->
+      <section class="camera-exhibit" id="cameraExhibit">
+        <span class="exhibit-tag">3-POSE STRIP</span>
+        <h2>Step Into the <span>Photobooth</span> 🎞️</h2>
+        <p class="camera-sub">i know mahilig ka sa photobooths, so i made u one</p>
+
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-chip active" data-filter="none">Natural</button>
+          <button type="button" class="filter-chip" data-filter="grayscale(100%) contrast(1.18)">Classic B&W</button>
+          <button type="button" class="filter-chip" data-filter="sepia(0.35) contrast(1.08) saturate(1.15)">Warm Film</button>
+        </div>
+
+        <div class="camera-viewport" id="cameraViewport">
+          <video id="cameraStream" autoplay playsinline muted class="hidden"></video>
+
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <span class="cam-emoji">🎞️</span>
+            <p>Tap "Enter Photobooth"</p>
+          </div>
+
+          <div id="poseIndicator" class="pose-indicator hidden">POSE 1 OF 3</div>
+          <div id="countdownOverlay" class="countdown-overlay hidden">3</div>
+          <div id="flashOverlay" class="flash-overlay"></div>
+        </div>
+
+        <div id="stripResultWrap" class="strip-result-wrap hidden">
+          <p class="printing-label">✨ its ready! ✨</p>
+          <img id="finalStripImg" alt="Reeca's Photobooth Strip" class="final-strip-img" />
+        </div>
+
+        <canvas id="photoCanvas" class="hidden"></canvas>
+        <input type="file" id="fallbackPhotoInput" accept="image/*" multiple class="hidden" />
+
+        <div class="camera-controls">
+          <button type="button" id="startCameraBtn" class="cam-primary-btn">
+            📸 Enter Photobooth
+          </button>
+
+          <button type="button" id="uploadStripBtn" class="cam-secondary-btn">
+            📁 Pick 3 Gallery Photos
+          </button>
+
+          <button type="button" id="flipCameraBtn" class="cam-secondary-btn hidden" aria-label="Switch Camera">
+            🔄 Flip
+          </button>
+
+          <button type="button" id="capturePhotoBtn" class="cam-primary-btn hidden">
+            🎞️ Start 3-Pose Strip
+          </button>
+
+          <button type="button" id="retakePhotoBtn" class="cam-secondary-btn hidden">
+            ↺ Take Another Strip
+          </button>
+
+          <a id="downloadPhotoBtn" class="cam-primary-btn hidden" download="Reeca-Story-Of-Love-Strip.png">
+            💾 Save Photo Strip
+          </a>
+        </div>
+
+        <p id="cameraErrorMsg" class="camera-error hidden"></p>
+      </section>
+
+      <!-- ==========================================
+           INTERACTIVE MAKE-A-WISH BIRTHDAY CAKE
+      =========================================== -->
+      <section class="cake-exhibit">
+        <span class="exhibit-tag">INTERACTIVE FINALE • MAKE A WISH</span>
+        <h2>Blow Out Your Candles, <span>Reeca</span> 🎂</h2>
+        <p class="cake-instructions">Blow into your phone's mic or tap the candles to make your wish!</p>
+
+        <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="Birthday cake with lit candles">
+          <div class="candles-row" id="candlesRow">
+            <div class="candle-stick">
+              <div class="flame" data-candle="0"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle-stick">
+              <div class="flame" data-candle="1"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle-stick">
+              <div class="flame" data-candle="2"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+
+          <div class="cake-tier-top">
+            <div class="frosting-drip"></div>
+          </div>
+          <div class="cake-tier-bottom"></div>
+          <div class="cake-stand-plate"></div>
+          <div class="cake-stand-base"></div>
+        </div>
+
+        <div class="cake-controls">
+          <button type="button" id="micBlowBtn" class="mic-btn">
+            🎤 Blow Using Microphone
+          </button>
+          <button type="button" id="relightBtn" class="relight-btn hidden">
+            🔥 Relight Candles
+          </button>
+        </div>
+
+        <div id="breathMeterWrap" class="breath-meter-wrap hidden">
+          <span class="breath-label">Blow gently into your phone mic... 💨</span>
+          <div class="breath-bar-bg">
+            <div id="breathBarFill" class="breath-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="wishReveal" class="wish-reveal hidden">
+          <h3>🎉 Happy Birthday, Reeca! 🎉</h3>
+          <p>Happy birthday, my love. Here’s to you, and to many more birthdays together.</p>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <canvas id="confettiCanvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
